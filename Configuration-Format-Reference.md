@@ -53,7 +53,7 @@ value: A CC name like "CC58" or a note name like "C#3"
 <switch target=""></switch>
 ```
 Marks the start of a branch in the decision tree. Child nodes of the \<case\> type define the different options.
-type: The type of the target for child nodes to act on. Examples: "CC1" (current value, for CCs), "legato" (0 or 1, whether the current note is part of a legato phrase), "velocity" (the current note velocity), "length" (the current note length, notes with undefined length have a length of C++ INT_MAX, a very large number), "C#3" (0 or the velocity of a held note outside the defined range)
+type: The type of the target for child nodes to act on. Examples: "CC1" (current value, for CCs), "legato" (0 or 1, whether the current note is part of a legato phrase), "velocity" (the current note velocity), "length" (the current note length, notes with undefined length have a length of C++ INT_MAX, a very large number), "C#3" (0 or the velocity of a held note outside the defined range), "program" (the currently active program as set by the last MIDI program change, starts at 0 even though some DAWs incorrectly display it as 1)
 
 ```xml
 <case equals="0"></case> or <case greater="0" less="0"></case>
@@ -76,7 +76,7 @@ name: The name of the tag
 <set target="">value</switch>
 ```
 Sets the specified parameter
-target: The target for the node to act on. Examples: "CC1" (for CCs), "note" (for notes), "start" (for shifting the note start time, introduces extra latency), "end" (for shifting the note end time)
+target: The target for the node to act on. Examples: "CC1" (for CCs), "note" (for notes), "start" (for shifting the note start time, introduces extra latency), "end" (for shifting the note end time), "program" (for MIDI program changes)
 value: The value to set the target to. For CCs, this is the new value of the CC. For notes, this is the pitch, like C#3. For note shifts, this is the amount of milliseconds to shift by (positive numbers shift forwards on time, negative numbers shift backwards)
 
 ```xml
